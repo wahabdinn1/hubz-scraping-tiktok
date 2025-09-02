@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Minimal base styles + neobrutalist flavor */
+:root {
+  --nb-shadow: 6px 6px 0 0 #000;
+  --neon-pink: #ff00cc;
+  --neon-blue: #00eaff;
+  --neon-purple: #7a00ff;
+  --neon-cyan: #00ffd5;
+  --neon-lime: #b8ff00;
+  --neon-yellow: #ffe600;
+  /* Glow intensity (blur radius) */
+  --glow-1: 8px;
+  --glow-2: 16px;
+  --glow-3: 24px;
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  @apply text-neutral-100 antialiased;
+  background:
+    radial-gradient(900px 900px at 0% 0%, color-mix(in srgb, var(--neon-pink) 14%, transparent), transparent 60%),
+    radial-gradient(800px 800px at 100% 0%, color-mix(in srgb, var(--neon-blue) 12%, transparent), transparent 60%),
+    radial-gradient(900px 900px at 100% 100%, color-mix(in srgb, var(--neon-purple) 12%, transparent), transparent 60%),
+    radial-gradient(800px 800px at 0% 100%, color-mix(in srgb, var(--neon-lime) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, #0b0b0f 0%, #0a0a0a 100%);
+}
+
+/* Retro navbar */
+.retro-navbar {
+  @apply border-b-4 border-black text-white;
+  background: rgba(0,0,0,0.75);
+  box-shadow:
+    0 0 var(--glow-1) var(--neon-pink),
+    0 0 var(--glow-2) var(--neon-blue),
+    0 0 calc(var(--glow-1) * 0.9) var(--neon-lime);
+}
+
+/* Cards with neon border + glow */
+.nb-card {
+  @apply border-4 border-black p-4 rounded-sm text-white;
+  background: rgba(0,0,0,0.6);
+  box-shadow:
+    0 0 var(--glow-1) var(--neon-purple),
+    0 0 var(--glow-2) var(--neon-pink),
+    0 0 var(--glow-3) var(--neon-blue),
+    0 0 calc(var(--glow-1) + 2px) var(--neon-yellow),
+    0 0 calc(var(--glow-2) - 2px) var(--neon-lime);
+}
+
+/* Compact variants */
+.nb-card--compact { @apply border-2 p-3; }
+.nb-btn--sm { @apply border-2 px-3 py-1.5 text-xs gap-1; }
+
+/* Subtle lift on hover for cards */
+.nb-card:hover { transform: translateY(-2px); }
+
+/* Buttons with neon shadow + hover glow */
+.nb-btn {
+  @apply inline-flex items-center gap-2 border-4 border-black px-4 py-2 bg-black text-white transition-transform duration-150;
+  box-shadow:
+    0 0 calc(var(--glow-1) * 0.75) var(--neon-cyan),
+    0 0 var(--glow-2) var(--neon-pink),
+    0 0 calc(var(--glow-1) * 0.9) var(--neon-yellow);
+}
+.nb-btn:hover {
+  @apply translate-y-[-1px];
+  box-shadow:
+    0 0 var(--glow-2) var(--neon-cyan),
+    0 0 calc(var(--glow-2) + 6px) var(--neon-pink),
+    0 0 calc(var(--glow-3) + 6px) var(--neon-blue),
+    0 0 calc(var(--glow-2) + 4px) var(--neon-lime);
+}
+.nb-btn:active { @apply translate-x-1 translate-y-1; }
+
+.nb-input {
+  @apply border-4 border-black px-3 py-3 bg-black text-white outline-none w-full;
+  box-shadow: inset 0 0 calc(var(--glow-1) * 0.8) rgba(255,255,255,0.1), 0 0 var(--glow-1) var(--neon-blue);
+}
+.nb-input:focus {
+  box-shadow: inset 0 0 var(--glow-1) rgba(255,255,255,0.2), 0 0 var(--glow-2) var(--neon-pink), 0 0 var(--glow-3) var(--neon-blue), 0 0 var(--glow-1) var(--neon-lime);
+}
+
+/* Scrollbar styling for neobrutalist scroll areas */
+.nb-scroll { scrollbar-width: thin; scrollbar-color: var(--neon-pink) rgba(255,255,255,0.1); }
+.nb-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.nb-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); }
+.nb-scroll::-webkit-scrollbar-thumb { background: var(--neon-pink); border: 2px solid #000; }
+.nb-scroll::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+
+/* Glitch animation for titles/buttons */
+.retro-glitch {
+  position: relative;
+  text-shadow: 2px 0 var(--neon-pink), -2px 0 var(--neon-blue);
+  animation: glitch 2s infinite;
+}
+.retro-glitch::before,
+.retro-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  mix-blend-mode: screen;
+}
+.retro-glitch::before { color: var(--neon-pink); clip-path: inset(0 0 50% 0); animation: glitchTop 2s infinite; }
+.retro-glitch::after { color: var(--neon-blue); clip-path: inset(50% 0 0 0); animation: glitchBottom 2s infinite; }
+
+@keyframes glitch {
+  0%,100% { transform: translate(0); }
+  20% { transform: translate(1px,-1px); }
+  40% { transform: translate(-1px,1px); }
+  60% { transform: translate(1px,1px); }
+  80% { transform: translate(-1px,-1px); }
+}
+@keyframes glitchTop {
+  0% { transform: translate(0); }
+  50% { transform: translate(2px,-1px); }
+  100% { transform: translate(0); }
+}
+@keyframes glitchBottom {
+  0% { transform: translate(0); }
+  50% { transform: translate(-2px,1px); }
+  100% { transform: translate(0); }
+}
+
+/* Pixel hover for icons/links */
+.retro-pixel-hover { image-rendering: pixelated; }
+.retro-pixel-hover:hover {
+  filter: drop-shadow(0 0 6px var(--neon-pink)) drop-shadow(0 0 10px var(--neon-blue));
+}
+
+/* Always-on neon glow helper */
+.neon-glow { filter: drop-shadow(0 0 var(--glow-1) var(--neon-pink)) drop-shadow(0 0 var(--glow-2) var(--neon-blue)); }
+
+/* Glow intensity utilities */
+.glow-off { --glow-1: 0px; --glow-2: 0px; --glow-3: 0px; }
+.glow-soft { --glow-1: 4px; --glow-2: 8px; --glow-3: 12px; }
+.glow { --glow-1: 8px; --glow-2: 16px; --glow-3: 24px; }
+.glow-strong { --glow-1: 12px; --glow-2: 24px; --glow-3: 36px; }
+
+/* Readability helper: white text with hard outline like stickers */
+.nb-outline {
+  text-shadow:
+    0 1px 0 #000,
+    0 -1px 0 #000,
+    1px 0 0 #000,
+    -1px 0 0 #000,
+    1px 1px 0 #000,
+    -1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px -1px 0 #000;
+}
+
+/* NBProgress animation */
+@keyframes nbprogress {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
